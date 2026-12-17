@@ -24,11 +24,11 @@ $$('form[data-lead]').forEach(function(f){var t0=Date.now();f.addEventListener('
  var ph=String(fd.get('phone')||'').replace(/\D/g,''),nm=String(fd.get('name')||'').trim();
  if(!nm||ph.length<10){msg.textContent='Add your name and a 10-digit phone number.';return}
  if(!ok){msg.textContent='That message is a little long. Trim it and try again.';return}
- fd.set('_subject','New lead \u2014 castlerock-seo.com');fd.set('_template','table');fd.set('_captcha','false');fd.delete('_next');fd.append('page',location.pathname);
- var to=atob('aW5mbw==')+String.fromCharCode(64)+atob('ZXlldG9hZC5jb20=');msg.textContent='Sending...';
- fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Accept':'application/json'},body:fd}).then(function(r){return r.json().then(function(j){return r.ok&&j&&String(j.success)==='true'},function(){return false})}).then(function(sent){if(sent){f.reset();msg.textContent="Sent. We'll get back to you shortly."}else{msg.textContent='That did not go through. Please call 1-800-481-8638.'}}).catch(function(){msg.textContent='That did not go through. Please call 1-800-481-8638.'})})});
+ fd.set('_subject','New lead \u2014 castlerock-seo.com');fd.set('site','castlerock-seo.com');fd.set('_t',String(t0));fd.set('lead_device',window.innerWidth<760?'phone':'desktop');fd.delete('_next');fd.append('page',location.pathname);
+ msg.textContent='Sending...';
+ fetch('https://clients.eyetoad.com/lead/send.php',{method:'POST',headers:{'Accept':'application/json'},body:fd}).then(function(r){return r.json().then(function(j){return r.ok&&j&&String(j.success)==='true'},function(){return false})}).then(function(sent){if(sent){f.reset();msg.textContent="Sent. We'll get back to you shortly."}else{msg.textContent='That did not go through. Please call 1-800-481-8638.'}}).catch(function(){msg.textContent='That did not go through. Please call 1-800-481-8638.'})})});
 function load(src){var s=d.createElement('script');s.src=src;s.defer=true;d.body.appendChild(s)}
 if(b.hasAttribute('data-tools'))load('/assets/tools.js?v=1');
 var idle=window.requestIdleCallback||function(f){setTimeout(f,1200)};
-idle(function(){load('/assets/rocky.js?v=2')},{timeout:3000});
+idle(function(){load('/assets/rocky.js?v=3')},{timeout:3000});
 })();
